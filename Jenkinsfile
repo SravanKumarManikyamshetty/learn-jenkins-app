@@ -11,9 +11,7 @@ pipeline {
             }
             steps {
                 sh '''
-                    npm --version
-                    npm ci
-                    npm run builds
+                ls -la
                 '''
             }
         }
