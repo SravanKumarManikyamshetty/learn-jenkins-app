@@ -18,6 +18,7 @@ pipeline {
                npm run build
                ls -la
                cd build 
+               pwd
                '''
             }
         }
