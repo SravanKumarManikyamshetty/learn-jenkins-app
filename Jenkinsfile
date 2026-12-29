@@ -28,12 +28,7 @@ pipeline {
             }
             steps{
                 sh '''
-                    FILE="/Users/sravan/.jenkins/workspace/first_build/build/index.html"
-                    if [ -f "$FILE" ]; then
-                      echo "yes"
-                    else
-                      echo "no"
-                    fi
+                    test -f build/index.html
                     npm test
                 '''
             }
