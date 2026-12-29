@@ -22,14 +22,16 @@ pipeline {
             }
         }
         stage('Test'){
-            sh '''
-            FILE="/build/index.html"
-            if [ -f "$FILE" ]; then
-              echo "yes"
-            else
-              echo "no"
-            fi
-            '''
+            steps{
+                sh '''
+                    FILE="/build/index.html"
+                    if [ -f "$FILE" ]; then
+                      echo "yes"
+                    else
+                      echo "no"
+                    fi
+                '''
+            }
         }
     }
 }
