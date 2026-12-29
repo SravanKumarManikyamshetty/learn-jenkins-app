@@ -25,7 +25,7 @@ pipeline {
         stage('Test'){
             steps{
                 sh '''
-                    FILE="/build/index.html"
+                    FILE="/Users/sravan/.jenkins/workspace/first_build@2/build/index.html"
                     if [ -f "$FILE" ]; then
                       echo "yes"
                     else
