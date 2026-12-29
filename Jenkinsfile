@@ -17,6 +17,7 @@ pipeline {
                npm ci --cache .npm
                npm run build
                ls -la
+               pwd
                '''
             }
         }
