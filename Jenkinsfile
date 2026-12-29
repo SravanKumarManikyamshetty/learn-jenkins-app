@@ -3,15 +3,27 @@ pipeline {
 
     stages {
         stage('Build') {
-            agent{
+            agent {
                 docker{
-                    image 'node:18-alpine'
-                    reuseNode true
+                    image node:18-alpine
                 }
             }
             steps {
+               sh '''
+               npm --version
+               npm ci
+               '''
+            }
+        }
+        stage('Test'){
+            agent{
+                docker{
+                    image 'node:18-alpine'
+                }
+            }
+            steps{
                 sh '''
-                ls -la
+                npm test
                 '''
             }
         }
