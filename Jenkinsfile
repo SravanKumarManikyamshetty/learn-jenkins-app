@@ -16,13 +16,16 @@ pipeline {
                npm --version
                npm ci --cache .npm
                npm run build
-               ls -la
-               cd build 
-               pwd
                '''
             }
         }
         stage('Test'){
+            agent {
+                docker{
+                    image 'node:18-alpine'
+                    reuseNode true
+                }
+            }
             steps{
                 sh '''
                     FILE="/Users/sravan/.jenkins/workspace/first_build/build/index.html"
@@ -31,6 +34,7 @@ pipeline {
                     else
                       echo "no"
                     fi
+                    npm test
                 '''
             }
         }
